@@ -1,0 +1,21 @@
+--- a/myst_nb/core/render.py
++++ b/myst_nb/core/render.py
+@@ -20,7 +20,7 @@
+ 
+ from docutils import nodes
+ from docutils.parsers.rst import directives as options_spec
+-from importlib_metadata import entry_points
++from importlib.metadata import entry_points
+ from myst_parser.config.main import MdParserConfig
+ from myst_parser.mdit_to_docutils.base import token_line
+ from myst_parser.parsers.mdit import create_md_parser
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -36,7 +36,6 @@
+ ]
+ requires-python = ">=3.9"
+ dependencies = [
+-    "importlib_metadata",
+     "ipython",
+     "jupyter-cache>=0.5",
+     "nbclient",
