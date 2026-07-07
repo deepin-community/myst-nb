@@ -14,13 +14,13 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Framework :: Sphinx :: Extension",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -39,7 +39,7 @@ dependencies = [
     "importlib_metadata",
     "ipython",
     "jupyter-cache>=0.5",
-    "nbclient",  # nbclient version pinned by jupyter-client
+    "nbclient",
     "myst-parser>=1.0.0",
     "nbformat>=5.0",
     "pyyaml",
@@ -73,40 +73,39 @@ rtd = [
     "alabaster",
     "altair",
     "bokeh",
-    "coconut>=1.4.3,<3.1.0",
-    "ipykernel>=5.5,<7.0",
+    "coconut>=1.4.3",
+    "ipykernel>=5.5",
     "ipywidgets",
-    "jupytext>=1.11.2,<1.16.0",
+    "jupytext>=1.11.2",
     "matplotlib",
     "numpy",
     "pandas",
     "plotly",
     "sphinx-book-theme>=0.3",
     "sphinx-copybutton",
-    "sphinx-design~=0.4.0",
+    "sphinx-design",
     "sphinxcontrib-bibtex",
     "sympy",
+    "sphinx-autodoc-typehints",
 ]
 testing = [
-    "coverage>=6.4,<8.0",
+    "coverage>=6.4",
     "beautifulsoup4",
-    "ipykernel>=5.5,<7.0",
+    "ipykernel>=5.5",
     # for issue with 8.1.0 see https://github.com/ipython/ipython/issues/13554
-    # TODO ipython 8.5 subtly changes output of test regressions
-    # see https://ipython.readthedocs.io/en/stable/whatsnew/version8.html#restore-line-numbers-for-input
-    "ipython!=8.1.0,<8.17",
+    "ipython!=8.1.0",
     "ipywidgets>=8",
-    "jupytext>=1.11.2,<1.16.0",
+    "jupytext>=1.11.2",
     # Matplotlib outputs are sensitive to the matplotlib version
     "matplotlib==3.7.*",
     "nbdime",
     "numpy",
-    "pandas==1.5.*",
+    "pandas",
     "pyarrow",
-    "pytest~=7.1",
-    "pytest-cov>=3,<5",
+    "pytest",
+    "pytest-cov>=3",
     "pytest-regressions",
-    "pytest-param-files~=0.3.3",
+    "pytest-param-files",
     "sympy>=1.10.1",
 ]
 
@@ -133,6 +132,7 @@ show_error_codes = true
 check_untyped_defs = true
 strict_equality = true
 no_implicit_optional = true
+ignore_missing_imports = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
@@ -149,5 +149,34 @@ ignore = [
     "E203",    # Whitespace before punctuation
 ]
 
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/*/*ipynb" = ["E402"]   # module-import-not-at-top-of-file
+
 [tool.ruff.lint.isort]
 force-sort-within-sections = true
+
+[tool.ruff.format]
+# These are reference outputs and reformatting them makes a mess
+exclude = ["tests/test_codecell_file/*ipynb"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    'error',
+    'ignore:unclosed database in:ResourceWarning',
+    # from asyncio triggered by jupyter_client
+    'ignore:There is no current event loop:DeprecationWarning',
+    'ignore:Parsing dates involving a day of month without a year specified is :DeprecationWarning',
+    # from jupyter_core
+    'ignore:Jupyter is migrating its paths to use standard platformdirs:DeprecationWarning',
+    # nbclient
+    'ignore:Parsing dates involving a day of month without a year specified is :DeprecationWarning:nbclient',
+    # From dateutil in sqlalchemy and jupyter_cache
+    'ignore:datetime.datetime.utcnow\(\) is deprecated:DeprecationWarning:sqlalchemy',
+    'ignore:datetime.datetime.utcnow\(\) is deprecated:DeprecationWarning:jupyter_cache',
+    # Windows issues, some may need to be fixed in MyST-NB, others are upstream
+    'ignore:Proactor event loop does not implement add_reader:RuntimeWarning:zmq',
+]
+
+markers = [
+    "sphinx_params",
+]

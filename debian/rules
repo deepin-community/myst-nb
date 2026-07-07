@@ -21,7 +21,7 @@ help2man \
 endef
 
 %:
-	dh $@ --with python3 --buildsystem=pybuild
+	dh $@ --buildsystem=pybuild
 
 TEST_KEYWORDS += test_sphinx
 

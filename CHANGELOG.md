@@ -1,5 +1,163 @@
 # Change Log
 
+## v1.3.0 - 2025-07-13
+
+([full changelog](https://github.com/executablebooks/MyST-NB/compare/v1.2.0...v1.3.0))
+
+
+## What's Changed
+
+### Enhancements made
+
+* ENH: Adding scroll bars with proper cell tags by @dprada in https://github.com/executablebooks/MyST-NB/pull/454
+* Use admonitions to style collapsible cells :) by @sneakers-the-rat in https://github.com/executablebooks/MyST-NB/pull/656
+* Improve output cells in dark mode by @jaladh-singhal in https://github.com/executablebooks/MyST-NB/pull/679
+* Add scroll_outputs configuration by @jaladh-singhal in https://github.com/executablebooks/MyST-NB/pull/683
+* ENH: Add handling of image based `PendingGlueReference` in `generate_any_nodes` by @StFroese in https://github.com/executablebooks/MyST-NB/pull/675
+
+### Maintenance and upkeep improvements
+
+* DOCS: clarify meaning of merge_streams option (#664) by @mforbes in https://github.com/executablebooks/MyST-NB/pull/665
+* MAINT: minor cleanups by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/669
+* DOC: Mention conflict with myst_parser extension by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/672
+* TEST: Adding a test case for multiple captioned figures by @mmcky in https://github.com/executablebooks/MyST-NB/pull/373
+* Fix link to EBP Contributing Guide by @StFroese in https://github.com/executablebooks/MyST-NB/pull/674
+* MAINT: limit ipython in tox job, too by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/687
+* docs: nicer types in docs by @henryiii in https://github.com/executablebooks/MyST-NB/pull/688
+
+## New Contributors
+* @mforbes made their first contribution in https://github.com/executablebooks/MyST-NB/pull/665
+* @dprada made their first contribution in https://github.com/executablebooks/MyST-NB/pull/454
+* @StFroese made their first contribution in https://github.com/executablebooks/MyST-NB/pull/674
+* @jaladh-singhal made their first contribution in https://github.com/executablebooks/MyST-NB/pull/679
+* @henryiii made their first contribution in https://github.com/executablebooks/MyST-NB/pull/688
+
+
+## v1.2.0 - 2025-02-07
+
+([full changelog](https://github.com/executablebooks/MyST-NB/compare/v1.1.2...v1.2.0))
+
+### Enhancements made
+
+- ENH: Support translated notebooks by @OriolAbril in https://github.com/executablebooks/MyST-NB/pull/600
+
+### Bugs Fixed
+
+- BUG: using rstrip to preserve indents by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/637
+- FIX: fix path suffix condition in core/read.py by @je-cook in https://github.com/executablebooks/MyST-NB/pull/641
+
+### Maintenance and upkeep improvements
+
+- DOCS: adding changelog for 1.1.2 by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/638
+- MAINT: adding python 3.13 to CI and classifiers by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/635
+- CI: adding devdeps testing and cron and workflow dispatch by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/639
+- TST: fail on warnings by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/647
+- add `configuration` key to readthedocs.yml by @sneakers-the-rat in https://github.com/executablebooks/MyST-NB/pull/657
+- MAINT: fix CI in prep for release by @bsipocz in https://github.com/executablebooks/MyST-NB/pull/659
+
+### Other merged PRs
+
+- [pre-commit.ci] pre-commit autoupdate by @pre-commit-ci in https://github.com/executablebooks/MyST-NB/pull/569
+- Revert "[pre-commit.ci] pre-commit autoupdate" by @agoose77 in https://github.com/executablebooks/MyST-NB/pull/642
+
+### New Contributors
+- @sneakers-the-rat made their first contribution in https://github.com/executablebooks/MyST-NB/pull/657
+
+([GitHub contributors page for this release](https://github.com/executablebooks/MyST-NB/graphs/contributors?from=2024-09-24&to=2025-02-07&type=c))
+
+
+## v1.1.2 - 2024-09-24
+
+([full changelog](https://github.com/executablebooks/MyST-NB/compare/v1.1.1...c6a2d4b61205c2b20943391a656f01a4cc446076))
+
+### Bugs fixed
+
+- Fix incorrect output from prints originating from different processes [#604](https://github.com/executablebooks/MyST-NB/pull/604) ([@basnijholt](https://github.com/basnijholt))
+
+### Maintenance and upkeep improvements
+
+- MAINT: removing version pinnings for testing and rtd [#634](https://github.com/executablebooks/MyST-NB/pull/634) ([@bsipocz](https://github.com/bsipocz))
+- MAINT: only doing monthly pre-commit update [#627](https://github.com/executablebooks/MyST-NB/pull/627) ([@bsipocz](https://github.com/bsipocz))
+- MAINT: no need for weekly dependabot [#626](https://github.com/executablebooks/MyST-NB/pull/626) ([@bsipocz](https://github.com/bsipocz))
+- MAINT: fix sphinx 8.0 compatibility [#620](https://github.com/executablebooks/MyST-NB/pull/620) ([@bsipocz](https://github.com/bsipocz))
+- MAINT: bump version [#614](https://github.com/executablebooks/MyST-NB/pull/614) ([@agoose77](https://github.com/agoose77))
+
+### Documentation improvements
+
+- DOC: adding changelog for 1.1.0 and 1.1.1 [#625](https://github.com/executablebooks/MyST-NB/pull/625) ([@bsipocz](https://github.com/bsipocz))
+- Update glueing docs for NumPy >=2.0 [#615](https://github.com/executablebooks/MyST-NB/pull/615) ([@bryanwweber](https://github.com/bryanwweber))
+
+### Other merged PRs
+
+- build(deps): bump codecov/codecov-action from 3.1.4 to 4.5.0 in the actions group [#630](https://github.com/executablebooks/MyST-NB/pull/630) ([@dependabot](https://github.com/dependabot))
+
+### Contributors to this release
+
+([GitHub contributors page for this release](https://github.com/executablebooks/MyST-NB/graphs/contributors?from=2024-06-27&to=2024-09-24&type=c))
+
+[@agoose77](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Aagoose77+updated%3A2024-06-27..2024-09-24&type=Issues) | [@basnijholt](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Abasnijholt+updated%3A2024-06-27..2024-09-24&type=Issues) | [@bryanwweber](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Abryanwweber+updated%3A2024-06-27..2024-09-24&type=Issues) | [@bsipocz](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Absipocz+updated%4A2024-06-27..2024-09-24&type=Issues) | [@choldgraf](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Acholdgraf+updated%3A2024-06-27..2024-09-24&type=Issues) | [@chrisjsewell](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Achrisjsewell+updated%3A2024-06-27..2024-09-24&type=Issues) | [@dependabot](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Adependabot+updated%3A2024-06-27..2024-09-24&type=Issues) | [@LecrisUT](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3ALecrisUT+updated%3A2024-06-27..2024-09-24&type=Issues) | [@OriolAbril](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3AOriolAbril+updated%3A2024-06-27..2024-09-24&type=Issues) | [@tupui](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Atupui+updated%3A2024-06-27..2024-09-24&type=Issues) | [@welcome](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Awelcome+updated%3A2024-06-27..2024-09-24&type=Issues)
+
+## v1.1.1 - 2024-06-27
+
+([full changelog](https://github.com/executablebooks/MyST-NB/compare/v1.1.0...6ce30cd41fa82543e0f315ac8bbee82669b0cc82))
+
+### Bugs fixed
+
+- FIX: output metadata overwrites image size for all following images [#609](https://github.com/executablebooks/MyST-NB/pull/609) ([@aeisenbarth](https://github.com/aeisenbarth))
+
+- FIX: remove incorrect license classifier [#603](https://github.com/executablebooks/MyST-NB/pull/603) ([@agoose77](https://github.com/agoose77))
+
+### Maintenance and upkeep improvements
+
+- MAINT: bump version [#614](https://github.com/executablebooks/MyST-NB/pull/614) ([@agoose77](https://github.com/agoose77))
+
+- MAINT: appease mypy [#612](https://github.com/executablebooks/MyST-NB/pull/612) ([@agoose77](https://github.com/agoose77))
+
+- MAINT: fix specs for CI matrix [#611](https://github.com/executablebooks/MyST-NB/pull/611) ([@agoose77](https://github.com/agoose77))
+
+- MAINT: bump version [#592](https://github.com/executablebooks/MyST-NB/pull/592) ([@agoose77](https://github.com/agoose77))
+
+### Documentation improvements
+
+- DOCS: set printoptions to disable modern scalar printing [#613](https://github.com/executablebooks/MyST-NB/pull/613) ([@agoose77](https://github.com/agoose77))
+
+- DOCS: extra comma forgotten [#606](https://github.com/executablebooks/MyST-NB/pull/606) ([@jeertmans](https://github.com/jeertmans))
+
+- DOCS: update shown code to match source [#598](https://github.com/executablebooks/MyST-NB/pull/598) ([@OriolAbril](https://github.com/OriolAbril))
+
+### Contributors to this release
+
+([GitHub contributors page for this release](https://github.com/executablebooks/MyST-NB/graphs/contributors?from=2024-04-12&to=2024-06-27&type=c))
+
+[@aeisenbarth](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Aaeisenbarth+updated%3A2024-04-12..2024-06-27&type=Issues) | [@agoose77](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Aagoose77+updated%3A2024-04-12..2024-06-27&type=Issues) | [@jeertmans](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Ajeertmans+updated%3A2024-04-12..2024-06-27&type=Issues) | [@OriolAbril](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3AOriolAbril+updated%3A2024-04-12..2024-06-27&type=Issues) | [@sstroemer](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Asstroemer+updated%3A2024-04-12..2024-06-27&type=Issues) | [@welcome](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Awelcome+updated%3A2024-04-12..2024-06-27&type=Issues)
+
+
+## v1.1.0 - 2024-04-12
+
+([full changelog](https://github.com/executablebooks/MyST-NB/compare/v1.0.0...9943ec214c35844c4535d0184f7840574fc7ab03))
+
+### Enhancements made
+
+- ENH: pass-through image metadata [#588](https://github.com/executablebooks/MyST-NB/pull/588) ([@flying-sheep](https://github.com/flying-sheep))
+
+### Maintenance and upkeep improvements
+
+- MAINT: bump version [#592](https://github.com/executablebooks/MyST-NB/pull/592) ([@agoose77](https://github.com/agoose77))
+
+- MAINT: use `findall` instead of `traverse` [#585](https://github.com/executablebooks/MyST-NB/pull/585) ([@agoose77](https://github.com/agoose77))
+
+- MAINT: restore default line length [#577](https://github.com/executablebooks/MyST-NB/pull/577) ([@agoose77](https://github.com/agoose77))
+
+### Other merged PRs
+
+- build(deps): bump actions/setup-python from 4 to 5 [#576](https://github.com/executablebooks/MyST-NB/pull/576) ([@dependabot](https://github.com/dependabot))
+
+### Contributors to this release
+
+([GitHub contributors page for this release](https://github.com/executablebooks/MyST-NB/graphs/contributors?from=2023-11-08&to=2024-04-12&type=c))
+
+[@agoose77](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Aagoose77+updated%3A2023-11-08..2024-04-12&type=Issues) | [@cisaacstern](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Acisaacstern+updated%3A2023-11-08..2024-04-12&type=Issues) | [@dependabot](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Adependabot+updated%3A2023-11-08..2024-04-12&type=Issues) | [@flying-sheep](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Aflying-sheep+updated%3A2023-11-08..2024-04-12&type=Issues) | [@ma-sadeghi](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Ama-sadeghi+updated%3A2023-11-08..2024-04-12&type=Issues) | [@peytondmurray](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Apeytondmurray+updated%3A2023-11-08..2024-04-12&type=Issues) | [@PhilipVinc](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3APhilipVinc+updated%3A2023-11-08..2024-04-12&type=Issues) | [@sphuber](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Asphuber+updated%3A2023-11-08..2024-04-12&type=Issues) | [@welcome](https://github.com/search?q=repo%3Aexecutablebooks%2FMyST-NB+involves%3Awelcome+updated%3A2023-11-08..2024-04-12&type=Issues)
+
 
 ## v1.0.0 - 2023-11-08
 

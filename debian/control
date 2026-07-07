@@ -1,45 +1,46 @@
 Source: myst-nb
 Section: python
-Priority: optional
 Maintainer: Debian Python Team <team+python@tracker.debian.org>
-Uploaders: Xuanteng Huang <xuanteng.huang@outlook.com>
-Build-Depends: debhelper-compat (= 13),
-               dh-python,
-               flit,
-               pybuild-plugin-pyproject,
-               help2man,
-               python3-setuptools,
-               python3-all,
-               python3-docutils,
-               python3-ipython,
-               python3-nbclient,
-               python3-yaml,
-               python3-sphinx,
-               python3-myst-parser,
-               python3-ipykernel,
-               python3-typing-extensions,
-               python3-importlib-metadata,
-               jupyter-notebook,
-               jupyter-nbformat,
-               python3-jupyter-cache,
-               python3-pytest <!nocheck>,
-               python3-coverage <!nocheck>,
-               python3-bs4 <!nocheck>,
-               python3-numpy <!nocheck>,
-               python3-matplotlib <!nocheck>,
-               python3-pandas <!nocheck>,
-               python3-pytest-cov <!nocheck>,
-               python3-pytest-regressions <!nocheck>,
-               python3-sympy <!nocheck>
-Standards-Version: 4.6.2
+Uploaders:
+ Xuanteng Huang <xuanteng.huang@outlook.com>,
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ flit,
+ help2man,
+ jupyter-nbformat,
+ jupyter-notebook,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-bs4 <!nocheck>,
+ python3-coverage <!nocheck>,
+ python3-docutils,
+ python3-ipykernel,
+ python3-ipython,
+ python3-jupyter-cache,
+ python3-matplotlib <!nocheck>,
+ python3-myst-parser,
+ python3-nbclient,
+ python3-numpy <!nocheck>,
+ python3-pandas <!nocheck>,
+ python3-pytest <!nocheck>,
+ python3-pytest-cov <!nocheck>,
+ python3-pytest-regressions <!nocheck>,
+ python3-setuptools,
+ python3-sphinx,
+ python3-sympy <!nocheck>,
+ python3-typing-extensions,
+ python3-yaml,
+Standards-Version: 4.7.3
 Homepage: https://github.com/executablebooks/MyST-NB
 Vcs-Browser: https://salsa.debian.org/python-team/packages/myst-nb
 Vcs-Git: https://salsa.debian.org/python-team/packages/myst-nb.git
-Rules-Requires-Root: no
 
 Package: python3-myst-nb
 Architecture: all
-Depends: ${python3:Depends}, ${misc:Depends}
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
 Description: Parse and execute ipynb files in Sphinx
  A Jupyter Notebook Sphinx reader built on top of the MyST markdown parser.
  The primary tool this package provides is a Sphinx parser for ipynb files.

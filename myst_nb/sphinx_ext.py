@@ -1,4 +1,5 @@
 """Setup for the myst-nb sphinx extension."""
+
 from __future__ import annotations
 
 import contextlib
@@ -55,7 +56,10 @@ def sphinx_setup(app: Sphinx):
             app.add_config_value(f"nb_{name}", default, "env", Any)
             if "legacy_name" in field.metadata:
                 app.add_config_value(
-                    f"{field.metadata['legacy_name']}", _UNSET, "env", Any
+                    f"{field.metadata['legacy_name']}",
+                    _UNSET,
+                    "env",
+                    Any,
                 )
     # Handle non-standard deprecation
     app.add_config_value("nb_render_priority", _UNSET, "env", Any)
@@ -130,7 +134,7 @@ def create_mystnb_config(app):
     """Generate notebook configuration from Sphinx configuration"""
 
     # Ignore type checkers because the attribute is dynamically assigned
-    from sphinx.util.console import bold  # type: ignore[attr-defined]
+    from sphinx.util.console import bold
 
     values = {}
     for name, _, field in NbParserConfig().as_triple():
@@ -227,4 +231,4 @@ def add_per_page_html_resources(
         return
     js_files = NbMetadataCollector.get_js_files(cast(SphinxEnvType, app.env), pagename)
     for path, kwargs in js_files.values():
-        app.add_js_file(path, **kwargs)  # type: ignore
+        app.add_js_file(path, **kwargs)  # type: ignore[arg-type]
